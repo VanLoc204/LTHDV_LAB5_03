@@ -1,0 +1,8 @@
+<%- include('partials/header') %>
+<h2>Quên mật khẩu</h2>
+<form method="post" action="/auth/forgot" class="form">
+  <label>Email<input type="email" name="email" required></label>
+  <button>Gửi yêu cầu</button>
+</form>
+<p>Demo: không gửi email thật, chỉ flash message.</p>
+<%- include('partials/footer') %>

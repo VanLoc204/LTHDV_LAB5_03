@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+<div class="main-content">
+  <h1>Danh sách sản phẩm</h1>
+
+  <form class="toolbar" method="get" action="/">
+    <input type="text" name="q" placeholder="Tìm theo tên sản phẩm..." value="<%= q %>">
+    <select name="supplier">
+      <option value="">--Lọc theo nhà cung cấp--</option>
+      <% suppliers.forEach(s => { %>
+        <option value="<%= s._id %>" <%= (supplierId==s._id.toString()?'selected':'') %>><%= s.name %></option>
+      <% }) %>
+    </select>
+    <button type="submit" class="btn btn-primary">🔍 Tìm kiếm</button>
+  </form>
+
+  <div class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>📦 Tên sản phẩm</th>
+          <th>💰 Giá</th>
+          <th>📊 Số lượng</th>
+          <th>🏢 Nhà cung cấp</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% products.forEach(p=>{ %>
+          <tr>
+            <td><%= p.name %></td>
+            <td><%= Number(p.price).toLocaleString('vi-VN') %> VND</td>
+            <td><%= p.quantity %></td>
+            <td><%= p.supplier?.name || 'N/A' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <% if (products.length === 0) { %>
+    <div class="text-center mt-20">
+      <p>Không tìm thấy sản phẩm nào phù hợp với tiêu chí tìm kiếm.</p>
+    </div>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<div class="main-content d-flex justify-center align-center" style="min-height: 100vh;">
+  <form method="post" action="/auth/register" class="form white-blue-form">
+    <h2 class="text-center mb-20">Đăng ký</h2>
+    <label>Username<input name="username" required></label>
+    <label>Password<input type="password" name="password" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Phone<input name="phone"></label>
+    <button class="btn btn-success" style="width: 100%;">Đăng ký</button>
+  </form>
+</div>
+<%- include('partials/footer') %>

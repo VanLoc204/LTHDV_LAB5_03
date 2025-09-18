@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+<div class="main-content">
+  <div class="flex-between">
+    <h2>🏢 Quản lý Nhà cung cấp</h2>
+    <a class="btn btn-success" href="/suppliers/new">➕ Thêm nhà cung cấp mới</a>
+  </div>
+
+  <% if (error && error.length > 0) { %>
+    <div class="alert alert-error">
+      ⚠️ <%= error %>
+    </div>
+  <% } %>
+  <% if (success && success.length > 0) { %>
+    <div class="alert alert-success">
+      ✅ <%= success %>
+    </div>
+  <% } %>
+
+  <div class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>🏢 Tên nhà cung cấp</th>
+          <th>📍 Địa chỉ</th>
+          <th>📞 Số điện thoại</th>
+          <th style="width:180px">⚙️ Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% suppliers.forEach(supplier => { %>
+          <tr>
+            <td><%= supplier.name %></td>
+            <td><%= supplier.address || 'N/A' %></td>
+            <td><%= supplier.phone || 'N/A' %></td>
+            <td>
+              <a class="btn btn-warning" href="/suppliers/<%= supplier._id %>/edit">✏️ Sửa</a>
+              <form action="/suppliers/<%= supplier._id %>?_method=DELETE" method="POST" style="display:inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa nhà cung cấp này?')">
+                <button class="btn btn-danger" type="submit">🗑️ Xóa</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <% if (suppliers.length === 0) { %>
+    <div class="text-center mt-20">
+      <p>📭 Chưa có nhà cung cấp nào. <a href="/suppliers/new">Thêm nhà cung cấp đầu tiên</a></p>
+    </div>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

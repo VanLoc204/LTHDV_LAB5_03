@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+<div class="main-content">
+  <div class="flex-between">
+    <h2>🏭 Quản lý Sản phẩm</h2>
+    <a class="btn btn-success" href="/products/new">➕ Thêm sản phẩm mới</a>
+  </div>
+
+  <div class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>📦 Tên sản phẩm</th>
+          <th>💰 Giá (VND)</th>
+          <th>📊 Số lượng</th>
+          <th>🏢 Nhà cung cấp</th>
+          <th style="width:180px">⚙️ Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% products.forEach(p=>{ %>
+          <tr>
+            <td><%= p.name %></td>
+            <td><%= Number(p.price).toLocaleString('vi-VN') %> VND</td>
+            <td><%= p.quantity %></td>
+            <td><%= p.supplier?.name || 'N/A' %></td>
+            <td>
+              <a class="btn btn-warning" href="/products/<%= p._id %>/edit">✏️ Sửa</a>
+              <form method="post" action="/products/<%= p._id %>?_method=DELETE" style="display:inline" onsubmit="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')">
+                <button class="btn btn-danger" type="submit">🗑️ Xóa</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <% if (products.length === 0) { %>
+    <div class="text-center mt-20">
+      <p>📭 Chưa có sản phẩm nào. <a href="/products/new">Thêm sản phẩm đầu tiên</a></p>
+    </div>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

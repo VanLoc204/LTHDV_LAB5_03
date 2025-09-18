@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= supplier && supplier._id ? 'Sửa nhà cung cấp' : 'Thêm nhà cung cấp' %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('../partials/header') %>
+
+  <h1><%= supplier && supplier._id ? 'Sửa nhà cung cấp' : 'Thêm nhà cung cấp' %></h1>
+
+  <% if (error && error.length > 0) { %>
+    <div class="error"><%= error %></div>
+  <% } %>
+  <% if (success && success.length > 0) { %>
+    <div class="success"><%= success %></div>
+  <% } %>
+
+  <form action="/suppliers<%= supplier && supplier._id ? '/' + supplier._id + '?_method=PUT' : '' %>" method="POST">
+    <label for="name">Tên:</label>
+    <input type="text" id="name" name="name" value="<%= supplier?.name || '' %>" required />
+
+    <label for="address">Địa chỉ:</label>
+    <input type="text" id="address" name="address" value="<%= supplier?.address || '' %>" />
+
+    <label for="phone">Số điện thoại:</label>
+    <input type="text" id="phone" name="phone" value="<%= supplier?.phone || '' %>" />
+
+    <button type="submit"><%= supplier && supplier._id ? 'Cập nhật' : 'Thêm' %></button>
+  </form>
+
+  <a href="/suppliers">Quay lại danh sách</a>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

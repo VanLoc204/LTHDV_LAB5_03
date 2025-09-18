@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Supplier & Product</title>
+  <link rel="stylesheet" href="/css/custom-style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="/">Trang chủ</a>
+  <% if (currentUser) { %>
+    <a href="/suppliers">Nhà cung cấp</a>
+    <a href="/products">Sản phẩm</a>
+    <form action="/auth/logout" method="post" style="display:inline">
+      <button type="submit">Đăng xuất (<%= currentUser.username %>)</button>
+    </form>
+  <% } else { %>
+    <a href="/auth/login">Đăng nhập</a>
+    <a href="/auth/register">Đăng ký</a>
+  <% } %>
+</nav>
+<% if (error && error.length) { %><div class="alert error"><%= error[0] %></div><% } %>
+<% if (success && success.length) { %><div class="alert success"><%= success[0] %></div><% } %>
+<div class="container">

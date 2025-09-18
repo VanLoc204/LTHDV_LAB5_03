@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<div class="main-content d-flex justify-center align-center" style="min-height: 100vh;">
+  <% if (error && error.length > 0) { %>
+    <div class="alert alert-error">
+      ⚠️ <%= error %>
+    </div>
+  <% } %>
+  <% if (success && success.length > 0) { %>
+    <div class="alert alert-success">
+      ✅ <%= success %>
+    </div>
+  <% } %>
+
+  <form action="/auth/login" method="POST" class="form white-blue-form">
+    <h1 class="text-center mb-20">Đăng nhập</h1>
+    <label for="username">Tên đăng nhập:</label>
+    <input type="text" id="username" name="username" required />
+
+    <label for="password">Mật khẩu:</label>
+    <input type="password" id="password" name="password" required />
+
+    <button type="submit" class="btn btn-primary" style="width: 100%;">Đăng nhập</button>
+
+    <div class="text-center mt-20">
+      <p>Chưa có tài khoản? <a href="/auth/register">Đăng ký</a></p>
+      <p>Quên mật khẩu? <a href="/auth/forgot">Đặt lại mật khẩu</a></p>
+    </div>
+  </form>
+</div>
+<%- include('partials/footer') %>
